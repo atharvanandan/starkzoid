@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StarkZoid</title>
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="claude:search" content="A demo online store called StarkZoid selling tech gadgets, small action figures and masks. Visitors filter products and add them to a cart. It has a blueprint-style technology look.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0920;--card:#19122f;--ink:#f4f0ff;--mute:#b3a9d1;--line:#3b2d66;--blue:#3ff0d0;--on:#06231d;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg) radial-gradient(circle at 50% 0,#4a2a9a,transparent 60%) fixed}
+.wrap{max-width:960px;margin:auto;padding:16px}
+h1,h2,h3,header b{font-family:"Chakra Petch",sans-serif;line-height:1.15}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:clamp(2rem,8vw,3.6rem);margin:40px 0 8px}
+p{color:var(--mute)}
+button{font:600 15px "IBM Plex Sans",sans-serif;border:1px solid var(--blue);background:var(--blue);color:var(--on);padding:8px 14px;cursor:pointer;border-radius:999px}
+button.ghost{background:transparent;color:var(--blue)}
+button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 0 18px #6b3fd433;padding:12px;display:flex;flex-direction:column;gap:8px}
+.art{height:110px;display:grid;place-items:center;font-size:56px;border-radius:12px;background:linear-gradient(135deg,#35207a,#0f5f66)}
+.photo{height:160px;padding:4px;background:#fff;border:0;border-radius:12px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:contain}
+article:has(.photo){order:-1}
+article p{font-size:14px;flex:1}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--blue);width:min(92vw,400px);padding:20px;margin:auto}
+dialog li{display:flex;justify-content:space-between;gap:8px;margin:8px 0;align-items:center}
+ul{padding:0}
+footer{margin-top:32px;font-size:14px}
+</style>
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#111;--mute:#555;--line:#f6b8d5;--blue:#e6328c;--on:#fff}
+body{background:#fff}
+h1{color:var(--blue)}
+header b{font-size:1.5rem}
+button:not(.ghost):not(.photo){background:#80b51e;border-color:#80b51e;color:#111;border-radius:10px}
+button[aria-pressed=true]{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
+article{box-shadow:0 2px 10px #e6328c22}
+article>b{font-size:1.2rem}
+.art:not(.photo){background:#fff0f7}
+#prog{background:#fff0f7}
+#sum{color:#b34700;font-weight:600}
+</style>
+<style>.err{color:#d40000;font-size:13px;text-align:left;margin:0}</style>
+<style>
+#cart,#side{height:100%;max-height:100%;width:min(90vw,420px);overflow:auto;margin:0 0 0 auto;border-width:0 0 0 2px;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#side{margin:0 auto 0 0;border-width:0 2px 0 0}
+#side{font-size:13px}#side h2{font-size:18px}#side h3{font-size:15px;margin-top:10px}#side button{font-size:12px;padding:6px 10px}
+#acct input{width:100%;margin:4px 0;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px}
+#zoom{width:100vw;max-width:100vw;height:100%;max-height:100%;padding:0;border:0;background:#000}
+#zoom{touch-action:none}
+#big{width:100%;height:100%;object-fit:contain}
+</style>
+<style>
+:root{color-scheme:dark;--bg:#141414;--card:#1f1f1f;--ink:#fff;--mute:#b3b3b3;--line:#333;--blue:#ff3b45;--on:#fff}
+body{background:#141414}
+h1{color:#fff}
+header b{color:#e50914;text-transform:uppercase;letter-spacing:1px}
+a{color:#fff!important}
+button{border-radius:4px!important}
+button:not(.ghost):not(.photo){background:#e50914;border-color:#e50914;color:#fff}
+button.ghost{color:#fff;border-color:#808080}
+button[aria-pressed=true]{background:#e50914!important;border-color:#e50914!important}
+article{border:1px solid #2a2a2a;border-radius:6px;box-shadow:none;transition:transform .2s}
+article:hover{transform:scale(1.03)}
+#prog{background:#1f1f1f}
+#sum{color:#ffb3b7}
+.err,#codn{color:#ff6b72!important}
+#pay input,#pay textarea,#acct input{background:#333;color:#fff}
+</style>
+<style>
+body{background:radial-gradient(ellipse at 50% 0,#3a0a0d 0,#0b0b0b 520px) #0b0b0b;letter-spacing:.1px}
+h1{font-size:clamp(1.8rem,7vw,3rem);letter-spacing:-.5px;text-align:center;margin:36px 0 10px}
+h1+p{text-align:center;max-width:34em;margin:auto}
+header{padding-bottom:12px;border-bottom:1px solid #ffffff1a}
+header+img{box-shadow:0 18px 50px #000c;border:1px solid #ffffff14}
+header~p[style]{background:linear-gradient(135deg,#1c1c1c,#121212);border-color:#ffffff1f!important;color:#e8e8e8!important;font-weight:400!important;font-size:14px;line-height:1.8;border-radius:10px!important}
+nav{justify-content:center}
+button{font-size:13px;letter-spacing:.4px;min-height:40px}
+button:not(.ghost):not(.photo){background:linear-gradient(180deg,#f6121d,#b80710);border-color:#d10a14;box-shadow:0 4px 14px #e5091440}
+button.ghost{border-color:#ffffff38}
+.grid{gap:16px}
+article{background:linear-gradient(180deg,#1d1d1d,#121212);border:1px solid #ffffff14;border-radius:12px;padding:10px;box-shadow:0 10px 28px #0009}
+article:hover{transform:translateY(-4px);border-color:#e5091499}
+article h3{font:600 14px/1.4 "IBM Plex Sans",sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+article>p{display:none}
+article>b{margin-top:auto;color:#fff;font-size:1.2rem}
+.photo{height:180px;border-radius:8px}
+footer{border-top:1px solid #ffffff1a;padding-top:20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><button class="ghost" id="menu">☰ Login</button><b>StarkZoid</b><button id="open">Cart (0)</button></header>
+<img src="logo.jpg" alt="StarkZoid: code, build, innovate" style="display:block;width:100%;max-width:640px;margin:16px auto 0;border-radius:16px">
+<p style="margin-top:16px;padding:10px;border:1px solid var(--blue);border-radius:12px;text-align:center;color:var(--blue);font-weight:600">Free shipping from ₹1,299<br><br>1 free gift above ₹1,199<br>2 free gifts above ₹1,699<br>4 free gifts above ₹2,599<br><br>Cash on delivery also available*<br><small>*Selected PIN codes</small></p>
+<h1>Gear from the workshop of tomorrow</h1>
+<p>Action figures, masks and keychains. Tech gadgets coming soon.</p>
+<nav id="tabs"></nav>
+<main class="grid" id="grid"></main>
+<footer><p>Pay by UPI or cash on delivery.</p><p>Helpline: <a href="tel:+916306779259" style="color:var(--blue)">6306779259</a><br>Email: <a href="mailto:nandanji2309@gmail.com" style="color:var(--blue)">nandanji2309@gmail.com</a></p></footer>
+</div>
+<dialog id="cart"><h2>Your cart</h2><div id="prog" style="border:2px solid #e50914;border-radius:14px;padding:12px;margin:12px 0;text-align:center"></div><ul id="list"></ul><p id="sum"></p><h3 id="total"></h3><p id="note"></p><p><div id="pay" style="text-align:center"><div id="s1"><h3>Delivery details</h3><input id="nm" placeholder="Full name" aria-label="Full name"><p class="err" id="enm"></p><input id="ph" type="tel" placeholder="Phone number" aria-label="Phone number"><p class="err" id="eph"></p><input id="em" type="email" placeholder="Email for order confirmation" aria-label="Email"><p class="err" id="eem"></p><p style="font-size:13px">Your order details are emailed to us and to you through FormSubmit.</p><input id="pin" inputmode="numeric" maxlength="6" placeholder="PIN code" aria-label="PIN code"><p class="err" id="epin"></p><input id="ct" type="text" placeholder="City" aria-label="City"><p class="err" id="ect"></p><input id="st" type="text" placeholder="State" aria-label="State"><p class="err" id="est"></p><textarea id="ad" rows="2" placeholder="Address (house no., street, area)" aria-label="Address"></textarea><p class="err" id="ead"></p><p><label><input type="radio" name="pm" id="upm" checked style="width:auto"> Pay by UPI</label><br><label id="codl"><input type="radio" name="pm" id="cod" style="width:auto"> Cash on delivery (+₹150)</label><br><small id="codn" hidden style="color:#d40000">Cash on delivery is unavailable for this PIN code.</small></p><p><button id="next">Continue</button></p></div><div id="s2" hidden><div id="up"><p>Scan to pay with any UPI app</p><div id="qr" style="background:#fff;padding:12px;width:204px;margin:8px auto"></div><p style="user-select:all">athnanlal@okhdfcbank</p><p><a id="upi" style="color:var(--blue)">Open UPI app</a></p><p><button id="copy" class="ghost">Copy UPI ID</button></p><p>After paying, keep the transaction ID as proof. Your order is confirmed once the payment is checked.</p><input id="tx" placeholder="UPI transaction ID" aria-label="UPI transaction ID"><p class="err" id="etx"></p></div><p id="codmsg" hidden>Pay the total in cash when your order arrives.</p><p><button id="send">Place order</button><p style="font-size:13px">WhatsApp will open with your order. Press send there.</p></p><p><button id="edit" class="ghost">Edit details</button></p></div></div><button class="ghost" id="close">Close</button></p></dialog>
+<dialog id="view"></dialog>
+<dialog id="side"><button class="ghost" id="shut">Close</button><div id="acct"></div><button class="big" id="topen">📜 Terms &amp; Conditions</button><button class="big" id="wopen">👛 My Wallet</button></dialog>
+<dialog id="zoom"><img id="big" alt="Full photo. Swipe for more, tap to close"></dialog>
+<div id="pop" popover="manual" role="status" style="position:fixed;inset:auto 16px calc(24px + env(safe-area-inset-bottom,0px));margin:0 auto;width:max-content;max-width:90vw;background:#e50914;color:#fff;border:0;border-radius:999px;padding:14px 24px;font-weight:600;box-shadow:0 6px 24px #0004">✅ Added to cart</div>
+<style>#view{max-height:90vh;overflow:auto}#view img{display:block;width:100%;margin-top:12px;border-radius:12px}</style>
+<style>#cart{max-height:90vh;overflow:auto}#pay input,#pay textarea{width:100%;margin:6px 0;padding:10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const P=[
+["Animated Spider-Style Mask, Movable Eyes, Cosplay Costume Mask for Boys & Adults Party Mask (Red, Pack of 1)","Masks","",999,"Soft, breathable fabric. Tap the photo to open the product.",["mask2","mask1","mask4","mask3"],2499],
+["3D Spider Man Mask Cosplay Costume Superhero Lenses for Adults and Kids Black Party Mask (Black, Pack of 1)","Masks","",799,"Tap the photo to open the product.",["black1","black2","black3","black4"],1899],
+["Marvel Avengers Doomsday Doctor Doom Action Figure, 1:10 Scale Highly Detailed Collectible Superhero Figure with Accessories","Figures","",4499,"Tap the photo to open the product.",["doom1","doom2","doom3","doom4","doom5"],7999],
+["Marvel Spider-Man Action Figure by Hasbro, Ages 4+","Figures","",999,"Tap the photo to open the product.",["spidey1","spidey2","spidey3","spidey4"],1999],
+["Marvel Avenger's Super Hero God of Mischief Loki's Weapon Key Chain","Keychains","",129,"Tap the photo to open the product.",["key1","key2"],159],
+["Thor Hammer Marvel Avengers Superhero Silver Metal Ring Key Chain","Keychains","",129,"Tap the photo to open the product.",["thor1","thor2"],159],
+["SpiderMan Cartoon Characters Keychain for Girls Boys, Cute Silicon Keychains 3D Key Chain","Keychains","",129,"Tap the photo to open the product.",["spkey1","spkey2"],159],
+["Iron Man MDF Keychain (6.5 x 4.5 cm)","Keychains","",99,"Tap the photo to open the product.",["mdf1","mdfsize"],159],
+["Thanos MDF Keychain (6.5 x 4.5 cm)","Keychains","",99,"Tap the photo to open the product.",["mdf2","mdfsize"],159],
+["Thor MDF Keychain (6.5 x 4.5 cm)","Keychains","",99,"Tap the photo to open the product.",["mdf3","mdfsize"],159],
+["Captain America MDF Keychain (6.5 x 4.5 cm)","Keychains","",99,"Tap the photo to open the product.",["mdf4","mdfsize"],159]];
+const $=id=>document.getElementById(id),rs=n=>"₹"+n.toLocaleString("en-IN");
+let cat="All",cart={};
+try{const s=JSON.parse(localStorage.getItem("nx2"))||{};for(const k in s)if(P[k]&&s[k]>0)cart[k]=s[k]}catch(e){}
+function draw(){
+$("tabs").innerHTML=["All","Tech","Figures","Masks","Keychains"].map(c=>`<button class="ghost" aria-pressed="${c==cat}" data-cat="${c}">${c}</button>`).join("");
+$("grid").innerHTML=P.map((p,i)=>cat=="All"||p[1]==cat?`<article>${p[5]?`<button class="art photo" data-open="${i}" aria-label="Open product and see all photos"><img data-open="${i}" src="${p[5][0]}.jpg" alt="${p[0]}"></button>`:`<div class="art" aria-hidden="true">${p[2]}</div>`}<h3>${p[0]}</h3><p>${p[4]}</p><b>${rs(p[3])}${p[6]?` <s style="color:var(--mute);font-weight:400;margin-left:6px">${rs(p[6])}</s>`:""}</b><button class="ghost" data-wish="${i}">${wished(i)?"♥ Saved":"♡ Wishlist"}</button><button data-add="${i}">Add to cart</button></article>`:"").join("");
+soon();
+bag()}
+const gifts=n=>n>2599?4:n>1699?2:n>1199?1:0,word=n=>n+(n>1?" free gifts":" free gift");
+function progress(sub){
+const L=[1200,1700,2600],N=[1,2,4],i=L.findIndex(x=>sub<x);
+const pct=i<0?100:i==0?sub/L[0]*16.7:16.7+33.3*(i-1)+(sub-L[i-1])/(L[i]-L[i-1])*33.3;
+$("prog").innerHTML=`<b>${i<0?"You unlocked 4 free gifts":`Shop for ${rs(L[i]-sub)} more to get ${word(N[i])}`}</b><div style="height:6px;background:#ddd;border-radius:6px;margin:12px 0 6px"><div style="height:6px;border-radius:6px;width:${pct}%;background:#e50914"></div></div><div style="display:flex;font-size:13px">${L.map((x,j)=>`<span style="flex:1">${sub>=x?"🔓":"🔒"}<br>${word(N[j])}<br>${rs(x)}</span>`).join("")}</div>`}
+let popTimer;
+function pop(){const el=$("pop");try{el.hidePopover();el.showPopover()}catch(e){}clearTimeout(popTimer);popTimer=setTimeout(()=>{try{el.hidePopover()}catch(e){}},1800)}
+function sums(){
+const sub=Object.keys(cart).reduce((a,i)=>a+cart[i]*P[i][3],0),ship=sub&&sub<1299?99:0,fee=sub&&$("cod").checked?150:0;
+return{sub,ship,fee,tot:sub+ship+fee}}
+function soon(){if(cat=="Tech")$("grid").innerHTML=`<h2 style="grid-column:1/-1;text-align:center;padding:48px 0;color:var(--blue)">Coming soon</h2>`}
+function bag(){
+const k=Object.keys(cart);
+$("open").textContent=`Cart (${k.reduce((a,i)=>a+cart[i],0)})`;
+$("list").innerHTML=k.map(i=>`<li><span>${P[i][0]} × ${cart[i]}</span><button class="ghost" data-rm="${i}">Remove one</button></li>`).join("")||"<li>Your cart is empty. Add something from the store.</li>";
+const t=sums();
+progress(t.sub);
+$("sum").textContent=k.length?`Items ${rs(t.sub)}, shipping ${t.ship?rs(t.ship):"free"}${t.fee?", cash on delivery "+rs(t.fee):""}`:"";
+$("total").textContent="Total "+rs(t.tot);
+if(gifts(t.sub))$("sum").textContent+=". You get "+word(gifts(t.sub));
+$("up").hidden=$("cod").checked;$("codmsg").hidden=!$("cod").checked;
+const amt=t.tot,url=`upi://pay?pa=athnanlal@okhdfcbank&pn=StarkZoid&am=${amt}&cu=INR`;
+$("pay").hidden=!amt;$("upi").href=url;$("qr").innerHTML="";
+if(amt&&window.QRCode)new QRCode($("qr"),{text:url,width:180,height:180});
+try{localStorage.setItem("nx2",JSON.stringify(cart))}catch(e){}}
+document.addEventListener("click",e=>{
+const o=e.target.dataset.open;
+if(o){const p=P[o];$("view").innerHTML=`<button class="ghost" id="back">Close</button><h3 style="margin:12px 0">${p[0]}</h3><p><b>${rs(p[3])}</b> <s>${rs(p[6])}</s></p><p><button id="vadd" data-add="${o}">Add to cart</button></p>`+p[5].map(x=>`<img src="${x}.jpg" alt="Product photo">`).join("");$("view").showModal();$("view").scrollTop=0;return}
+if(e.target.id=="back"){$("view").close();return}
+if(e.target.id=="vadd")$("vadd").textContent="Added to cart";
+const d=e.target.dataset;
+if(d.cat){cat=d.cat;draw()}
+if(d.add){cart[d.add]=(cart[d.add]||0)+1;pop();$("note").textContent="";bag()}
+if(d.rm){if(!--cart[d.rm])delete cart[d.rm];bag()}});
+$("open").onclick=()=>$("cart").showModal();
+$("close").onclick=()=>$("cart").close();
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText("athnanlal@okhdfcbank");$("copy").textContent="Copied"}catch(e){$("copy").textContent="Press and hold the ID to copy"}};
+let mailed="";const ref="NX"+Date.now().toString().slice(-6);
+function mail(t){
+if(t==mailed)return;mailed=t;
+fetch("https://formsubmit.co/ajax/nandanji2309@gmail.com",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"StarkZoid order "+ref+" received",email:$("em").value.trim(),_cc:$("em").value.trim(),status:"Order received. We will confirm it after checking.",order:t})})
+.then(x=>x.json()).then(d=>{if(String(d.success)!="true")throw 0;$("note").textContent="Order "+ref+" received. A copy was emailed to you."})
+.catch(()=>{mailed="";$("note").textContent="The order email didn’t send. Please press send in WhatsApp."})}
+const FIELDS=["nm","ph","em","pin","ct","st","ad"];
+const RULES={nm:[/\S{2}/,"Enter your full name."],ph:[/^\s*[6-9]\d{9}\s*$/,"Enter a 10-digit mobile number."],em:[/^\s*[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+\s*$/,"Enter a valid email, like name@gmail.com."],ad:[/\S{3}/,"Enter your house number and street."],ct:[/\S{2}/,"Enter your city."],st:[/\S{2}/,"Enter your state."],pin:[/^\s*[1-9]\d{5}\s*$/,"Enter a 6-digit PIN code."],tx:[/\S{6}/,"Enter the UPI transaction ID."]};
+function mark(i,bad){$(i).style.border=bad?"2px solid #d40000":"";$(i).style.background=bad?"#4a1216":"";$("e"+i).textContent=bad?RULES[i][1]:""}
+function valid(ids){
+const bad=ids.filter(i=>{const b=!RULES[i][0].test($(i).value);mark(i,b);return b});
+$("note").textContent=bad.length?"Please fix the boxes marked in red.":"";
+if(bad.length)$(bad[0]).focus();
+return!bad.length}
+[...FIELDS,"tx"].forEach(i=>$(i).oninput=()=>mark(i,false));
+function order(){
+if(!valid($("cod").checked?FIELDS:[...FIELDS,"tx"])){if(FIELDS.some(i=>!RULES[i][0].test($(i).value)))step(1);return""}
+const k=Object.keys(cart);
+return `New StarkZoid order ${ref}\n${k.map(i=>`${P[i][0]} x ${cart[i]}`).join("\n")}\n${gifts(sums().sub)?word(gifts(sums().sub))+"\n":""}Shipping: ${rs(sums().ship)}\nTotal: ${rs(sums().tot)}\nName: ${$("nm").value}\nPhone: ${$("ph").value}\nEmail: ${$("em").value.trim()}\nAddress: ${$("ad").value}\nCity: ${$("ct").value}\nState: ${$("st").value}\nPIN code: ${$("pin").value}\n${$("cod").checked?"Payment: Cash on delivery (includes ₹150 fee)":"Payment: UPI, transaction ID "+$("tx").value}`}
+function step(n){$("s1").hidden=n!=1;$("s2").hidden=n!=2;$("note").textContent=""}
+$("next").onclick=()=>{if(valid(FIELDS))step(2)};
+$("edit").onclick=()=>step(1);
+$("send").onclick=()=>{const t=order();if(!t)return;$("note").textContent="Sending your order…";$("note").scrollIntoView();mail(t);saveOrder(t);window.open("https://wa.me/916306779259?text="+encodeURIComponent(t),"_blank")};
+$("upm").onchange=$("cod").onchange=bag;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let user=load("sz_user","");
+const wished=i=>!!user&&load("sz_w"+user,[]).includes(P[i][0]);
+const esc=x=>x.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function saveOrder(t){const k="sz_o"+$("ph").value.trim(),o=load(k,[]);if(!o.some(x=>x.t==t))save(k,[{d:new Date().toLocaleString("en-IN"),t},...o])}
+function panel(){
+$("menu").textContent=user?"☰ Account":"☰ Login";
+const help=`<h3>Help</h3><p><a href="mailto:nandanji2309@gmail.com">Email us</a><br><a target="_blank" rel="noopener" href="https://wa.me/916306779259?text=${encodeURIComponent("Help needed. My mobile: "+user)}">WhatsApp us: 6306779259</a></p>`;
+const nm0=user?load("sz_n"+user,""):"";
+if(!nm0){$("acct").innerHTML=`<h2>Login</h2><input id="uname" placeholder="Your name" aria-label="Your name"><input id="mob" value="${esc(user)}" type="tel" maxlength="10" placeholder="10-digit mobile number" aria-label="Mobile number"><p class="err" id="merr"></p><button id="login">Continue</button><p>Your orders and wishlist are saved on this phone only.</p>`+help;return}
+const o=load("sz_o"+user,[]),w=load("sz_w"+user,[]);
+$("acct").innerHTML=`<h2 style="margin:8px 0 0">${esc(nm0)}</h2><p>${esc(user)}</p><h3>My orders</h3>${o.map(x=>`<p style="white-space:pre-line;border:1px solid var(--line);border-radius:10px;padding:8px">${esc(x.d+"\n"+x.t)}</p>`).join("")||"<p>No orders yet.</p>"}<h3>Wishlist</h3>${w.map(n=>{const i=P.findIndex(p=>p[0]==n);return i<0?"":`<p><img src="${P[i][5][0]}.jpg" alt="${esc(P[i][0])}" style="width:72px;height:72px;object-fit:contain;float:left;margin:0 8px 8px 0">${n}<br style="clear:both"><button data-add="${i}">Add to cart</button> <button class="ghost" data-wish="${i}">Remove</button></p>`}).join("")||"<p>Nothing saved yet.</p>"}${help}<button class="ghost" id="out">Log out</button>`}
+document.addEventListener("click",e=>{
+const x=e.target;
+if(x.id=="menu"){panel();$("side").showModal()}
+if(x.id=="shut")$("side").close();
+if(x.id=="login"){const m=$("mob").value.trim();if(!/^[6-9]\d{9}$/.test(m)){$("mob").style.border="2px solid #d40000";$("merr").textContent="Enter a valid 10-digit mobile number.";return}const nn=$("uname").value.trim();if(!nn){$("merr").textContent="Enter your name.";return}save("sz_n"+m,nn);$("nm").value=nn;user=m;save("sz_user",m);$("ph").value=m;panel();draw()}
+if(x.id=="out"){user="";save("sz_user","");panel();draw()}
+if(x.dataset.wish){if(!user){panel();$("side").showModal();return}const n=P[x.dataset.wish][0],w=load("sz_w"+user,[]);save("sz_w"+user,w.includes(n)?w.filter(a=>a!=n):[...w,n]);panel();draw()}
+if(x.tagName=="IMG"&&!x.dataset.open&&x.id!="big"){gal=x.closest("#view")?[...$("view").querySelectorAll("img")].map(a=>a.src):[x.src];at=Math.max(0,gal.indexOf(x.src));$("big").src=x.src;$("zoom").showModal()}
+if(x.id=="big"||x.id=="zoom")$("zoom").close()});
+let gal=[],at=0,x0=0;
+$("zoom").ontouchstart=e=>{x0=e.touches[0].clientX};
+$("zoom").ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)<40||gal.length<2)return;e.preventDefault();at=(at+(d<0?1:-1)+gal.length)%gal.length;$("big").src=gal[at]};
+const isNoida=p=>/^2013(0[134579]|13)$/.test(p),isLko=p=>/^226\d{3}$/.test(p);
+let lastPin="";
+function place(c,t){$("ct").value=c;$("st").value=t;mark("ct",false);mark("st",false)}
+function codCheck(){const p=$("pin").value.trim(),full=/^[1-9]\d{5}$/.test(p),ok=isLko(p)||isNoida(p);
+$("codl").hidden=full&&!ok;$("codn").hidden=!full||ok;if(full&&!ok&&$("cod").checked){$("cod").checked=false;$("upm").checked=true;bag()}
+if(p==lastPin)return;lastPin=p;place("","");if(!full)return;
+if(ok){place(isLko(p)?"Lucknow":"Noida","Uttar Pradesh");return}
+fetch("https://api.postalpincode.in/pincode/"+p).then(x=>x.json()).then(d=>{const o=d[0].PostOffice[0];if($("pin").value.trim()==p)place(o.District,o.State)}).catch(()=>{})}
+document.addEventListener("input",codCheck);
+if(user)$("ph").value=user;
+panel();
+draw();
+</script>
+<button id="askb" style="position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));border-radius:999px!important;z-index:5">💬 Ask Zoid</button>
+<dialog id="chat" style="width:min(92vw,400px)"><h3>Zoid, your shop assistant</h3><div id="log" style="height:45vh;overflow:auto;margin:12px 0;white-space:pre-line"></div><input id="q" placeholder="Ask about price, delivery, COD" aria-label="Your question" style="width:100%;padding:10px;font:inherit;background:#333;color:#fff;border:1px solid #555;border-radius:6px"><p style="margin-top:8px"><button id="ask">Send</button> <button class="ghost" id="bye">Close</button></p></dialog>
+<script>
+function reply(t){
+t=t.toLowerCase();
+const has=r=>r.test(t);
+if(has(/refund|wallet/))return"Refunds are added to your StarkZoid wallet. Open Account, then My Wallet.";
+if(has(/\bcod\b|cash/))return"Cash on delivery costs ₹150 extra and is available for selected PIN codes. Enter your PIN at checkout to check.";
+if(has(/ship|deliver/))return"Shipping is ₹99 below ₹1,299 and free from ₹1,299.";
+if(has(/gift|freebie|offer|discount/))return"Free gifts: 1 above ₹1,199, 2 above ₹1,699, 4 above ₹2,599.";
+if(has(/pay|upi/))return"You can pay by UPI from the cart. Cash on delivery is available for selected PIN codes.";
+if(has(/track|my order|status|help|contact|return|refund/))return"Please WhatsApp us on 6306779259 or email nandanji2309@gmail.com with your order number.";
+const kind=[["mask",/mask/],["keychain",/key/],["figure",/figure|toy/]].find(k=>has(k[1]));
+let m=P.filter(p=>kind?p[1].toLowerCase().startsWith(kind[0]):false);
+const names=[/doom/,/thor|hammer/,/loki/,/spider/].find(r=>has(r));
+if(names)m=(m.length?m:P).filter(p=>names.test(p[0].toLowerCase()));
+if(!m.length&&has(/price|product|sell|have|buy/))m=P;
+if(m.length)return m.map(p=>p[0].slice(0,45)+"… "+rs(p[3])).join("\n");
+if(has(/tech|gadget/))return"Tech gadgets are coming soon.";
+if(has(/^(hi|hello|hey|namaste)/))return"Hi! Ask me about products, prices, delivery or payment.";
+return"I can answer questions about products, prices, delivery, gifts and payment. For anything else, WhatsApp us on 6306779259."}
+function say(who,t){const d=document.createElement("p");d.textContent=who+": "+t;$("log").appendChild(d);d.scrollIntoView()}
+function send(){const t=$("q").value.trim();if(!t)return;$("q").value="";say("You",t);say("Zoid",reply(t))}
+$("askb").onclick=()=>{$("chat").showModal();if(!$("log").childNodes.length)say("Zoid","Hi! What are you looking for?")};
+$("ask").onclick=send;$("bye").onclick=()=>$("chat").close();
+$("q").onkeydown=e=>{if(e.key=="Enter")send()};
+</script>
+<style>
+header+img{max-width:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse closest-side,#000 75%,transparent 100%);mask-image:radial-gradient(ellipse farthest-side,#000 70%,transparent 100%)}
+#mus{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));border-radius:999px!important;z-index:5;background:#1f1f1f!important}
+</style>
+<button class="ghost" id="mus">🔇 Music</button>
+<script>
+let ac,timer,n=0;
+const CH=[[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7],[164.8,196,246.9]];
+function note(f,at,len,vol){const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+len*.2);g.gain.linearRampToValueAtTime(0,at+len);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+len)}
+function hit(at,f,len,vol){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(40,at+len);g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+len)}
+function hiss(at,len,vol){const b=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const x=ac.createBufferSource(),g=ac.createGain();x.buffer=b;g.gain.value=vol;x.connect(g).connect(ac.destination);x.start(at)}
+function bar(){const c=CH[n++%4],t=ac.currentTime+.05;c.forEach(f=>note(f,t,4,.022));
+for(let i=0;i<8;i++){const at=t+i/2;if(i%2==0)hit(at,140,.25,.22);else hiss(at,.18,.07);hiss(at+.25,.05,.03);note(c[0]/2,at,.4,.06);note(c[[0,1,2,1,2,0,1,2][(i+n)%8]]*2,at+.25*(i%3==0),.4,.04)}}
+function music(on){clearInterval(timer);timer=0;if(ac){ac.close();ac=null}
+if(on){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();bar();timer=setInterval(bar,4000)}
+document.getElementById("mus").textContent=on?"🔊 Music":"🔇 Music"}
+let started=false;
+document.addEventListener("click",e=>{if(e.target.id=="mus"){started=true;music(!timer)}else if(!started){started=true;music(true)}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer)music(false)});
+</script>
+<dialog id="tc" class="full"><button class="ghost" data-x>Close</button><h2>Terms &amp; Conditions</h2><h3>1. Orders</h3><p>An order is confirmed only after we check it and, for UPI, receive your payment. Give a correct name, mobile number, email and address.</p><h3>2. Prices and payment</h3><p>Prices are in Indian rupees. Pay by UPI, or by cash on delivery for selected PIN codes with a ₹150 extra charge.</p><h3>3. Shipping</h3><p>Shipping is ₹99 on orders below ₹1,299 and free from ₹1,299.</p><h3>4. Free gifts</h3><p>1 gift above ₹1,199, 2 above ₹1,699 and 4 above ₹2,599, counted on item total.</p><h3>5. Refunds</h3><p>Approved refunds are added to your StarkZoid wallet.</p><h3>6. Wallet</h3><p>Wallet money can be used only for StarkZoid orders and cannot be withdrawn as cash. A top-up is added after we verify your payment.</p><h3>7. Help</h3><p>WhatsApp 6306779259 or email nandanji2309@gmail.com.</p></dialog>
+<dialog id="wal" class="full"><button class="ghost" data-x>Close</button><h2>My Wallet</h2><p>Refunds and top-ups are recorded by StarkZoid. WhatsApp us to check your balance or use it on an order.</p><h3>Add money</h3><input id="amt" type="number" min="1" placeholder="Amount in ₹" aria-label="Amount"><button id="mkqr">Show payment QR</button><div id="wpay" hidden><div id="wqr" style="background:#fff;padding:10px;width:200px;margin:10px auto"></div><p style="text-align:center">athnanlal@okhdfcbank</p><p><a id="wupi">Open UPI app</a></p><input id="wtx" placeholder="UPI transaction ID" aria-label="UPI transaction ID"><button id="wsend">Submit top-up request</button></div><p id="wmsg"></p><h3>My top-up requests</h3><div id="wlist"></div></dialog>
+<script>
+const wg=i=>document.getElementById(i);
+function wlist(){const a=load("sz_top"+user,[]);wg("wlist").textContent=a.length?a.join("\n"):"None yet."}
+function wm(t){wg("wmsg").textContent=t}
+document.addEventListener("click",e=>{const x=e.target;
+if(x.id=="topen")wg("tc").showModal();
+if(x.id=="wopen"){if(!user){wg("side").scrollTop=0;wm("");alertLogin();return}wlist();wg("wal").showModal()}
+if(x.hasAttribute("data-x"))x.closest("dialog").close()});
+function alertLogin(){const m=wg("merr");if(m){m.textContent="Log in first to open your wallet.";m.scrollIntoView()}}
+wg("amt").oninput=()=>{wg("wpay").hidden=true};
+wg("mkqr").onclick=()=>{const a=+wg("amt").value;if(!(a>=1)){wm("Enter an amount.");return}const u=`upi://pay?pa=athnanlal@okhdfcbank&pn=StarkZoid&am=${a}&cu=INR`;wg("wupi").href=u;wg("wqr").innerHTML="";if(window.QRCode)new QRCode(wg("wqr"),{text:u,width:180,height:180});wg("wpay").hidden=false;wm("")};
+wg("wsend").onclick=()=>{const a=+wg("amt").value,t=wg("wtx").value.trim();if(t.length<6){wm("Enter the UPI transaction ID.");return}wm("Sending…");
+fetch("https://formsubmit.co/ajax/nandanji2309@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"StarkZoid wallet top-up",name:load("sz_n"+user,""),mobile:user,amount:a,transaction:t})}).then(x=>x.json()).then(d=>{if(String(d.success)!="true")throw 0;save("sz_top"+user,[`₹${a}, ID ${t}: waiting for verification`,...load("sz_top"+user,[])]);wlist();wg("wtx").value="";wm("Request sent. We will verify your payment.")}).catch(()=>wm("Request didn’t send. WhatsApp us your transaction ID on 6306779259."))};
+</script>
+<style>
+#side .big{display:block;width:100%;font-size:18px!important;padding:18px!important;margin:12px 0;text-align:left}
+dialog.full{width:100%;max-width:100%;height:100%;max-height:100%;overflow:auto;border:0;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:#141414;color:#fff;font-size:17px}
+.full h2{font-size:26px;margin:16px 0}.full h3{margin:18px 0 4px}
+.full input{display:block;width:100%;margin:8px 0;padding:12px;font:inherit;background:#333;color:#fff;border:1px solid #555;border-radius:6px}
+#wlist{white-space:pre-line}
+header+img{mix-blend-mode:normal!important;background:#000}
+</style>
+</body>
+</html>
