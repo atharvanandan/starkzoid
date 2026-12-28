@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>StarkZoid</title>
+<title>Nomanlook</title>
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
-<meta name="claude:search" content="A demo online store called StarkZoid selling tech gadgets, small action figures and masks. Visitors filter products and add them to a cart. It has a blueprint-style technology look.">
+<meta name="claude:search" content="A demo online store called Nomanlook selling tech gadgets, small action figures and masks. Visitors filter products and add them to a cart. It has a blueprint-style technology look.">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d0920;--card:#19122f;--ink:#f4f0ff;--mute:#b3a9d1;--line:#3b2d66;--blue:#3ff0d0;--on:#06231d;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -94,8 +94,8 @@ footer{border-top:1px solid #ffffff1a;padding-top:20px;text-align:center}
 </head>
 <body>
 <div class="wrap">
-<header><button class="ghost" id="menu">☰ Login</button><b>StarkZoid</b><button id="open">Cart (0)</button></header>
-<img src="logo.jpg" alt="StarkZoid: code, build, innovate" style="display:block;width:100%;max-width:640px;margin:16px auto 0;border-radius:16px">
+<header><button class="ghost" id="menu">☰ Login</button><b>Nomanlook</b><button id="open">Cart (0)</button></header>
+<img src="logo.jpg" alt="Nomanlook, since 2026" style="display:block;width:100%;max-width:640px;margin:16px auto 0;border-radius:16px">
 <p style="margin-top:16px;padding:10px;border:1px solid var(--blue);border-radius:12px;text-align:center;color:var(--blue);font-weight:600">Free shipping from ₹1,299<br><br>1 free gift above ₹1,199<br>2 free gifts above ₹1,699<br>4 free gifts above ₹2,599<br><br>Cash on delivery also available*<br><small>*Selected PIN codes</small></p>
 <h1>Gear from the workshop of tomorrow</h1>
 <p>Action figures, masks and keychains. Tech gadgets coming soon.</p>
@@ -153,7 +153,7 @@ $("sum").textContent=k.length?`Items ${rs(t.sub)}, shipping ${t.ship?rs(t.ship):
 $("total").textContent="Total "+rs(t.tot);
 if(gifts(t.sub))$("sum").textContent+=". You get "+word(gifts(t.sub));
 $("up").hidden=$("cod").checked;$("codmsg").hidden=!$("cod").checked;
-const amt=t.tot,url=`upi://pay?pa=athnanlal@okhdfcbank&pn=StarkZoid&am=${amt}&cu=INR`;
+const amt=t.tot,url=`upi://pay?pa=athnanlal@okhdfcbank&pn=Nomanlook&am=${amt}&cu=INR`;
 $("pay").hidden=!amt;$("upi").href=url;$("qr").innerHTML="";
 if(amt&&window.QRCode)new QRCode($("qr"),{text:url,width:180,height:180});
 try{localStorage.setItem("nx2",JSON.stringify(cart))}catch(e){}}
@@ -172,7 +172,7 @@ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText("athnanlal@o
 let mailed="";const ref="NX"+Date.now().toString().slice(-6);
 function mail(t){
 if(t==mailed)return;mailed=t;
-fetch("https://formsubmit.co/ajax/nandanji2309@gmail.com",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"StarkZoid order "+ref+" received",email:$("em").value.trim(),_cc:$("em").value.trim(),status:"Order received. We will confirm it after checking.",order:t})})
+fetch("https://formsubmit.co/ajax/nandanji2309@gmail.com",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Nomanlook order "+ref+" received",email:$("em").value.trim(),_cc:$("em").value.trim(),status:"Order received. We will confirm it after checking.",order:t})})
 .then(x=>x.json()).then(d=>{if(String(d.success)!="true")throw 0;$("note").textContent="Order "+ref+" received. A copy was emailed to you."})
 .catch(()=>{mailed="";$("note").textContent="The order email didn’t send. Please press send in WhatsApp."})}
 const FIELDS=["nm","ph","em","pin","ct","st","ad"];
@@ -187,7 +187,7 @@ return!bad.length}
 function order(){
 if(!valid($("cod").checked?FIELDS:[...FIELDS,"tx"])){if(FIELDS.some(i=>!RULES[i][0].test($(i).value)))step(1);return""}
 const k=Object.keys(cart);
-return `New StarkZoid order ${ref}\n${k.map(i=>`${P[i][0]} x ${cart[i]}`).join("\n")}\n${gifts(sums().sub)?word(gifts(sums().sub))+"\n":""}Shipping: ${rs(sums().ship)}\nTotal: ${rs(sums().tot)}\nName: ${$("nm").value}\nPhone: ${$("ph").value}\nEmail: ${$("em").value.trim()}\nAddress: ${$("ad").value}\nCity: ${$("ct").value}\nState: ${$("st").value}\nPIN code: ${$("pin").value}\n${$("cod").checked?"Payment: Cash on delivery (includes ₹150 fee)":"Payment: UPI, transaction ID "+$("tx").value}`}
+return `New Nomanlook order ${ref}\n${k.map(i=>`${P[i][0]} x ${cart[i]}`).join("\n")}\n${gifts(sums().sub)?word(gifts(sums().sub))+"\n":""}Shipping: ${rs(sums().ship)}\nTotal: ${rs(sums().tot)}\nName: ${$("nm").value}\nPhone: ${$("ph").value}\nEmail: ${$("em").value.trim()}\nAddress: ${$("ad").value}\nCity: ${$("ct").value}\nState: ${$("st").value}\nPIN code: ${$("pin").value}\n${$("cod").checked?"Payment: Cash on delivery (includes ₹150 fee)":"Payment: UPI, transaction ID "+$("tx").value}`}
 function step(n){$("s1").hidden=n!=1;$("s2").hidden=n!=2;$("note").textContent=""}
 $("next").onclick=()=>{if(valid(FIELDS))step(2)};
 $("edit").onclick=()=>step(1);
@@ -230,13 +230,13 @@ if(user)$("ph").value=user;
 panel();
 draw();
 </script>
-<button id="askb" style="position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));border-radius:999px!important;z-index:5">💬 Ask Zoid</button>
-<dialog id="chat" style="width:min(92vw,400px)"><h3>Zoid, your shop assistant</h3><div id="log" style="height:45vh;overflow:auto;margin:12px 0;white-space:pre-line"></div><input id="q" placeholder="Ask about price, delivery, COD" aria-label="Your question" style="width:100%;padding:10px;font:inherit;background:#333;color:#fff;border:1px solid #555;border-radius:6px"><p style="margin-top:8px"><button id="ask">Send</button> <button class="ghost" id="bye">Close</button></p></dialog>
+<button id="askb" style="position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));border-radius:999px!important;z-index:5">💬 Ask Noman</button>
+<dialog id="chat" style="width:min(92vw,400px)"><h3>Noman, your shop assistant</h3><div id="log" style="height:45vh;overflow:auto;margin:12px 0;white-space:pre-line"></div><input id="q" placeholder="Ask about price, delivery, COD" aria-label="Your question" style="width:100%;padding:10px;font:inherit;background:#333;color:#fff;border:1px solid #555;border-radius:6px"><p style="margin-top:8px"><button id="ask">Send</button> <button class="ghost" id="bye">Close</button></p></dialog>
 <script>
 function reply(t){
 t=t.toLowerCase();
 const has=r=>r.test(t);
-if(has(/refund|wallet/))return"Refunds are added to your StarkZoid wallet. Open Account, then My Wallet.";
+if(has(/refund|wallet/))return"Refunds are added to your Nomanlook wallet. Open Account, then My Wallet.";
 if(has(/\bcod\b|cash/))return"Cash on delivery costs ₹150 extra and is available for selected PIN codes. Enter your PIN at checkout to check.";
 if(has(/ship|deliver/))return"Shipping is ₹99 below ₹1,299 and free from ₹1,299.";
 if(has(/gift|freebie|offer|discount/))return"Free gifts: 1 above ₹1,199, 2 above ₹1,699, 4 above ₹2,599.";
@@ -252,8 +252,8 @@ if(has(/tech|gadget/))return"Tech gadgets are coming soon.";
 if(has(/^(hi|hello|hey|namaste)/))return"Hi! Ask me about products, prices, delivery or payment.";
 return"I can answer questions about products, prices, delivery, gifts and payment. For anything else, WhatsApp us on 6306779259."}
 function say(who,t){const d=document.createElement("p");d.textContent=who+": "+t;$("log").appendChild(d);d.scrollIntoView()}
-function send(){const t=$("q").value.trim();if(!t)return;$("q").value="";say("You",t);say("Zoid",reply(t))}
-$("askb").onclick=()=>{$("chat").showModal();if(!$("log").childNodes.length)say("Zoid","Hi! What are you looking for?")};
+function send(){const t=$("q").value.trim();if(!t)return;$("q").value="";say("You",t);say("Noman",reply(t))}
+$("askb").onclick=()=>{$("chat").showModal();if(!$("log").childNodes.length)say("Noman","Hi! What are you looking for?")};
 $("ask").onclick=send;$("bye").onclick=()=>$("chat").close();
 $("q").onkeydown=e=>{if(e.key=="Enter")send()};
 </script>
@@ -277,8 +277,8 @@ let started=false;
 document.addEventListener("click",e=>{if(e.target.id=="mus"){started=true;music(!timer)}else if(!started){started=true;music(true)}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer)music(false)});
 </script>
-<dialog id="tc" class="full"><button class="ghost" data-x>Close</button><h2>Terms &amp; Conditions</h2><h3>1. Orders</h3><p>An order is confirmed only after we check it and, for UPI, receive your payment. Give a correct name, mobile number, email and address.</p><h3>2. Prices and payment</h3><p>Prices are in Indian rupees. Pay by UPI, or by cash on delivery for selected PIN codes with a ₹150 extra charge.</p><h3>3. Shipping</h3><p>Shipping is ₹99 on orders below ₹1,299 and free from ₹1,299.</p><h3>4. Free gifts</h3><p>1 gift above ₹1,199, 2 above ₹1,699 and 4 above ₹2,599, counted on item total.</p><h3>5. Refunds</h3><p>Approved refunds are added to your StarkZoid wallet.</p><h3>6. Wallet</h3><p>Wallet money can be used only for StarkZoid orders and cannot be withdrawn as cash. A top-up is added after we verify your payment.</p><h3>7. Help</h3><p>WhatsApp 6306779259 or email nandanji2309@gmail.com.</p></dialog>
-<dialog id="wal" class="full"><button class="ghost" data-x>Close</button><h2>My Wallet</h2><p>Refunds and top-ups are recorded by StarkZoid. WhatsApp us to check your balance or use it on an order.</p><h3>Add money</h3><input id="amt" type="number" min="1" placeholder="Amount in ₹" aria-label="Amount"><button id="mkqr">Show payment QR</button><div id="wpay" hidden><div id="wqr" style="background:#fff;padding:10px;width:200px;margin:10px auto"></div><p style="text-align:center">athnanlal@okhdfcbank</p><p><a id="wupi">Open UPI app</a></p><input id="wtx" placeholder="UPI transaction ID" aria-label="UPI transaction ID"><button id="wsend">Submit top-up request</button></div><p id="wmsg"></p><h3>My top-up requests</h3><div id="wlist"></div></dialog>
+<dialog id="tc" class="full"><button class="ghost" data-x>Close</button><h2>Terms &amp; Conditions</h2><h3>1. Orders</h3><p>An order is confirmed only after we check it and, for UPI, receive your payment. Give a correct name, mobile number, email and address.</p><h3>2. Prices and payment</h3><p>Prices are in Indian rupees. Pay by UPI, or by cash on delivery for selected PIN codes with a ₹150 extra charge.</p><h3>3. Shipping</h3><p>Shipping is ₹99 on orders below ₹1,299 and free from ₹1,299.</p><h3>4. Free gifts</h3><p>1 gift above ₹1,199, 2 above ₹1,699 and 4 above ₹2,599, counted on item total.</p><h3>5. Refunds</h3><p>Approved refunds are added to your Nomanlook wallet.</p><h3>6. Wallet</h3><p>Wallet money can be used only for Nomanlook orders and cannot be withdrawn as cash. A top-up is added after we verify your payment.</p><h3>7. Help</h3><p>WhatsApp 6306779259 or email nandanji2309@gmail.com.</p></dialog>
+<dialog id="wal" class="full"><button class="ghost" data-x>Close</button><h2>My Wallet</h2><p>Refunds and top-ups are recorded by Nomanlook. WhatsApp us to check your balance or use it on an order.</p><h3>Add money</h3><input id="amt" type="number" min="1" placeholder="Amount in ₹" aria-label="Amount"><button id="mkqr">Show payment QR</button><div id="wpay" hidden><div id="wqr" style="background:#fff;padding:10px;width:200px;margin:10px auto"></div><p style="text-align:center">athnanlal@okhdfcbank</p><p><a id="wupi">Open UPI app</a></p><input id="wtx" placeholder="UPI transaction ID" aria-label="UPI transaction ID"><button id="wsend">Submit top-up request</button></div><p id="wmsg"></p><h3>My top-up requests</h3><div id="wlist"></div></dialog>
 <script>
 const wg=i=>document.getElementById(i);
 function wlist(){const a=load("sz_top"+user,[]);wg("wlist").textContent=a.length?a.join("\n"):"None yet."}
@@ -289,9 +289,9 @@ if(x.id=="wopen"){if(!user){wg("side").scrollTop=0;wm("");alertLogin();return}wl
 if(x.hasAttribute("data-x"))x.closest("dialog").close()});
 function alertLogin(){const m=wg("merr");if(m){m.textContent="Log in first to open your wallet.";m.scrollIntoView()}}
 wg("amt").oninput=()=>{wg("wpay").hidden=true};
-wg("mkqr").onclick=()=>{const a=+wg("amt").value;if(!(a>=1)){wm("Enter an amount.");return}const u=`upi://pay?pa=athnanlal@okhdfcbank&pn=StarkZoid&am=${a}&cu=INR`;wg("wupi").href=u;wg("wqr").innerHTML="";if(window.QRCode)new QRCode(wg("wqr"),{text:u,width:180,height:180});wg("wpay").hidden=false;wm("")};
+wg("mkqr").onclick=()=>{const a=+wg("amt").value;if(!(a>=1)){wm("Enter an amount.");return}const u=`upi://pay?pa=athnanlal@okhdfcbank&pn=Nomanlook&am=${a}&cu=INR`;wg("wupi").href=u;wg("wqr").innerHTML="";if(window.QRCode)new QRCode(wg("wqr"),{text:u,width:180,height:180});wg("wpay").hidden=false;wm("")};
 wg("wsend").onclick=()=>{const a=+wg("amt").value,t=wg("wtx").value.trim();if(t.length<6){wm("Enter the UPI transaction ID.");return}wm("Sending…");
-fetch("https://formsubmit.co/ajax/nandanji2309@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"StarkZoid wallet top-up",name:load("sz_n"+user,""),mobile:user,amount:a,transaction:t})}).then(x=>x.json()).then(d=>{if(String(d.success)!="true")throw 0;save("sz_top"+user,[`₹${a}, ID ${t}: waiting for verification`,...load("sz_top"+user,[])]);wlist();wg("wtx").value="";wm("Request sent. We will verify your payment.")}).catch(()=>wm("Request didn’t send. WhatsApp us your transaction ID on 6306779259."))};
+fetch("https://formsubmit.co/ajax/nandanji2309@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Nomanlook wallet top-up",name:load("sz_n"+user,""),mobile:user,amount:a,transaction:t})}).then(x=>x.json()).then(d=>{if(String(d.success)!="true")throw 0;save("sz_top"+user,[`₹${a}, ID ${t}: waiting for verification`,...load("sz_top"+user,[])]);wlist();wg("wtx").value="";wm("Request sent. We will verify your payment.")}).catch(()=>wm("Request didn’t send. WhatsApp us your transaction ID on 6306779259."))};
 </script>
 <style>
 #side .big{display:block;width:100%;font-size:18px!important;padding:18px!important;margin:12px 0;text-align:left}
@@ -301,5 +301,6 @@ dialog.full{width:100%;max-width:100%;height:100%;max-height:100%;overflow:auto;
 #wlist{white-space:pre-line}
 header+img{mix-blend-mode:normal!important;background:#000}
 </style>
+<style>header+img{-webkit-mask-image:none!important;mask-image:none!important;border-radius:12px!important}</style>
 </body>
 </html>
